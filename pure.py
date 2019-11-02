@@ -15,20 +15,30 @@ class Post(object):
         if not os.path.isfile(from_file): raise RuntimeError("not a file")
         self.from_file = from_file
         self.file_name = filename(from_file).rsplit(".")[0]
+        self.dir_name = dirname(from_file).rsplit("issue_blog.wiki")[-1].strip("/")
         self.url = wiki_host + pathname2url(self.file_name)
-        self._html = None
+        self._content = None
         self._title = None
+
+    @property
+    def content(self):
+        if not self._content:
+            with open(self.from_file, errors='ignore') as f:
+                self._content = f.read(6553600)
+        return self._content
+
+    def write(self, body):
+        with open(self.from_file, "w+") as f:
+            f.write(body)
 
     @property
     def title(self):
         if not self._title:
-            with open(self.from_file, errors='ignore') as f:
-                for line in f.readlines():
-                    print(line, end="")
-                    if line.startswith("#"):
-                        self._title = line.strip().split("#")[-1]
-                        return self._title
-                    self._title = "EMPTY TITLE"
+            for line in self.content.splitlines():
+                if line.startswith("#"):
+                    self._title = line.strip().split("#")[-1].strip()
+                    return self._title
+                self._title = "EMPTY TITLE"
         return self._title
 
 
@@ -52,6 +62,7 @@ def cover_all_post():
     postlist = []
     for (post_path, _) in all_post_file():
         p = Post(post_path)
+        print(p.title)
         postlist.append(p)
     index_t = jinja_env.get_template("index.html")
     with open("./Home.md", "w") as fd:
