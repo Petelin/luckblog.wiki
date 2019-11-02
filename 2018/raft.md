@@ -1,4 +1,4 @@
-##raft 一致性协议  
+# raft 一致性协议  
 
 ### reference
 

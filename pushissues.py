@@ -9,12 +9,12 @@ repo = g.get_repo("Petelin/issue_blog")
 issue_cache = {}
 
 def all_issues():
-    for elem in repo.get_issues():
+    for elem in repo.get_issues(state="open"):
         issue_cache[elem.title] = elem
 
 def cover_all_post():
     """create posts html format and make up index.html"""
-    for (post_path, _) in pure.all_post_file():
+    for (post_path, _) in pure.all_post_file()[::-1]:
         p = pure.Post(post_path)
         localbody = p.content
 
@@ -28,11 +28,11 @@ def cover_all_post():
             repo.create_issue(title=p.title, body=localbody,labels=labels,assignee="Petelin")
         else:
             issue = issue_cache[p.title]
-            if hash(localbody) != hash(issue.body):
-                issue.edit(body=localbody)
-                print("update to lasted")
-            else:
-                print("not change")
+            # if hash(localbody) != hash(issue.body):
+            issue.edit(body=localbody)
+            print("update to lasted: ", p.title)
+            # else:
+            #     print("not change: ", p.title)
 
 if __name__ == '__main__':
     all_issues()
