@@ -1,0 +1,10 @@
+# {{ title }}
+
+## 目录
+
+{% for post in postlist %} - [{{ post.title }}]({{ post.url }})
+{% endfor %}
+
+## 社交账号
+{% for social in sociallist %}- [{{ social[0] }}]({{ social[1] }}) {% endfor %}
+
