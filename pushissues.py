@@ -28,11 +28,11 @@ def cover_all_post():
             repo.create_issue(title=p.title, body=localbody,labels=labels,assignee="Petelin")
         else:
             issue = issue_cache[p.title]
-            # if hash(localbody) != hash(issue.body):
-            issue.edit(body=localbody)
-            print("update to lasted: ", p.title)
-            # else:
-            #     print("not change: ", p.title)
+            if hash(localbody) != hash(issue.body):
+                issue.edit(body=localbody)
+                print("update to lasted: ", p.title)
+            else:
+                print("not change: ", p.title)
 
 if __name__ == '__main__':
     all_issues()

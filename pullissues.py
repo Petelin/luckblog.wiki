@@ -11,6 +11,7 @@ def download_issues():
         if p.title in issue_cache:
             issue = issue_cache[p.title]
             if hash(p.content) != hash(issue.body):
+                print("double check equal: ",p.title, p.content == issue.body)
                 p.write(issue.body)
                 print("update", p.title)
             issue_cache.pop(p.title)
