@@ -5,7 +5,7 @@ import pure
 from github import Github
 
 g = Github(os.getenv("github_access_token"))
-repo = g.get_repo("Petelin/issue_blog")
+repo = g.get_repo("Petelin/luckblog")
 issue_cache = {}
 
 def all_issues():
