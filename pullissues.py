@@ -18,6 +18,7 @@ def download_issues():
 
     for issue in issue_cache.values():
         with open("./fromweb/"+issue.title+".md", "w+") as f:
+            print("create", issue.title)
             f.write(issue.body)
 
 if __name__ == '__main__':
