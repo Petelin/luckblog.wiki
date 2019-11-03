@@ -15,7 +15,7 @@ class Post(object):
         if not os.path.isfile(from_file): raise RuntimeError("not a file")
         self.from_file = from_file
         self.file_name = filename(from_file).rsplit(".")[0]
-        self.dir_name = dirname(from_file).rsplit("issue_blog.wiki")[-1].strip("/")
+        self.dir_name = dirname(from_file).rsplit("luckblog.wiki")[-1].strip("/")
         self.url = wiki_host + pathname2url(self.file_name)
         self._content = None
         self._title = None
@@ -92,7 +92,7 @@ jinja_env.globals["icon"] = "logo.bmp"
 # 直接添加名字和地址
 jinja_env.globals["sociallist"] = (("github", "https://github.com/Petelin"),)
 
-wiki_host = "https://github.com/Petelin/issue_blog/wiki/"
+wiki_host = "https://github.com/Petelin/luckblog/wiki/"
 
 if __name__ == "__main__":
     cover_all_post()
