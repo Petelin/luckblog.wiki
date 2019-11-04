@@ -33,18 +33,68 @@ backtracking是暴力搜索法中的一种。相比于暴力搜索.
 
 ### 模板
 
-```
+```go
 void backtrack(level int, stats collector, ans collector, ...)
 {
-    if(已经得到正确解){
+    // note1: 已经得到正确解
+    if(condition){
       ans = ans.append(answer.copy());
-      return;
     }
-    // 下面的意思是在level这一层, 遍历所有的可行解
+
+    // note2: 下面的意思是在level这一层, 遍历所有的可行解
     // 空间. 这个地方需要仔细
     for(i of solution space)
     {
       backtrack(i+1,n,other parameters);
     }
 }
+```
+
+#### note1: 何时记录
+
+取决于需要什么样子的数据, 以及遍历路径是什么样子的.
+
+-   路径上的都要, record 然后接着搜索子空间
+
+-   只要叶子节点, 判断是叶子节点, 然后返回
+
+#### note2: 如何搜索子空间
+
+就是如何遍历的问题: 
+
+1.  按照全子集遍历, 路径是全子集
+2.  按照特定的要求搜索子空间, 比如每次减少一个要处理的元素. 
+
+
+
+#### 例子
+
+1.  路径搜索 + 什么都要
+
+```go
+*ans = append(*ans, oneAns)
+
+for i := 0; i < size; i++ {
+  prefix = append(prefix, nums[i])
+  traceback(nums[i+1:], prefix, ans)
+  prefix = prefix[:len(prefix)-1]
+}
+```
+
+2.  条件搜索 + 只记录子节点
+
+```go
+if layer == len(nums) {
+	*ans = append(*ans, oneAns)
+	return
+}
+
+// solve current layer problem 
+updateStats()
+backtrack(i+1, stats, n,other parameters);
+recoverStats()
+
+updateStats()
+backtrack(i+1, stats, n,other parameters);
+recoverStats()
 ```
