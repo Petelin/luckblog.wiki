@@ -34,18 +34,27 @@ backtracking是暴力搜索法中的一种。相比于暴力搜索.
 ### 模板
 
 ```go
-void backtrack(level int, stats collector, ans collector, ...)
+// space 是潜在的解空间, 通常是slice, 或者一个array + index
+// stats 是之前已经成立的子部 记录下来的状态
+// ans 是全局的解记录
+void backtrack(space []int, stats []int, ans []int, ...)
 {
     // note1: 已经得到正确解
     if(condition){
-      ans = ans.append(answer.copy());
+      ans = ans.append(answer.copy())
+    }
+    if checkSolutionSpace(){
+        return 
     }
 
     // note2: 下面的意思是在level这一层, 遍历所有的可行解
     // 空间. 这个地方需要仔细
     for(i of solution space)
     {
-      backtrack(i+1,n,other parameters);
+      // 根据情况选择stats和ans
+      update(stats)
+      backtrack(space[1:], stats, update(ans))
+      recover(stats)
     }
 }
 ```
