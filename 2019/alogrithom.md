@@ -37,20 +37,23 @@ backtracking是暴力搜索法中的一种。相比于暴力搜索.
 // space 是潜在的解空间, 通常是slice, 或者一个array + index
 // stats 是之前已经成立的子部 记录下来的状态
 // ans 是全局的解记录
-void backtrack(space []int, stats []int, ans []int, ...)
+void backtrack(stats []int, question []int, target int, ans []int, ...)
 {
     // note1: 已经得到正确解
     if(condition){
-      ans = ans.append(answer.copy())
+      ans = ans.append(stats.copy())
     }
     if checkSolutionSpace(){
         return 
     }
 
-    // note2: 下面的意思是在level这一层, 遍历所有的可行解
-    // 空间. 这个地方需要仔细
+    // note2: 下面的意思是在level这一层, 遍历所有的可行解空间
     for(i of solution space)
     {
+      // note3: 剪枝
+      if cutdown(){
+        return 
+      }
       // 根据情况选择stats和ans
       update(stats)
       backtrack(space[1:], stats, update(ans))
@@ -63,22 +66,26 @@ void backtrack(space []int, stats []int, ans []int, ...)
 
 取决于需要什么样子的数据, 以及遍历路径是什么样子的.
 
--   路径上的都要, record 然后接着搜索子空间
+-   路径上的都有可能是. 比如求[Subsets](https://leetcode.com/problems/subsets/description/), [Combinations](https://leetcode.com/problems/combinations/description/)系列
 
--   只要叶子节点, 判断是叶子节点, 然后返回
+-   只有叶子节点有可能是目标值. 比如八皇后, 长度一致的子集.
 
 #### note2: 如何搜索子空间
 
 就是如何遍历的问题: 
 
-1.  按照全子集遍历, 路径是全子集
-2.  按照特定的要求搜索子空间, 比如每次减少一个要处理的元素. 
+1.  分解子问题为: 必须以当前元素开头的子集, for循环递归
+2.  分解子问题为: 要不要当前元素. 
 
+#### note3: 如何剪枝
 
+1.  通过发现pattern及时return这样就不用在子空间搜索
+
+2.  
 
 #### 例子
 
-1.  路径搜索 + 什么都要
+1.  **常用patten** 思想是一定要让nums里每一个元素都有机会出现在结果集里的第一个
 
 ```go
 *ans = append(*ans, oneAns)
@@ -90,7 +97,7 @@ for i := 0; i < size; i++ {
 }
 ```
 
-2.  条件搜索 + 只记录子节点
+2.  通过是否包含当前节点来搜索.
 
 ```go
 if layer == len(nums) {
@@ -107,3 +114,37 @@ updateStats()
 backtrack(i+1, stats, n,other parameters);
 recoverStats()
 ```
+
+3.  通过target
+
+```go
+// 1. 先找状态
+func traceback(stats []int, preSum int, candidates []int, target int, ans *[][]int) {
+  // 2. 保存条件
+	if preSum == target {
+		*ans = append(*ans, append([]int(nil), stats...))
+	}
+	// 3. 在写退出条件
+	if preSum >= target {
+		return
+	}
+
+	for i := 0; i < len(candidates); i++ {
+		cur := candidates[i]
+    // 4. 看需不需要剪枝. 遇到相同数字要求去重的问题经常这么搞
+    // 解释: 因为候选集会出现相同的元素比如 1,2,2,3,4. 2第一次出现的时候已经解决了[2]|[3,4], 第二次的[2]|[3,4]就不需要在解决一次
+		if i > 0 && cur == candidates[i-1] {
+			continue
+		}
+    // 剪枝
+		if preSum+cur > target {
+			return
+		}
+    
+    // 5. 回溯
+		stats = append(stats, cur)
+		traceback(stats, preSum+cur, candidates[i+1:], target, ans)
+		stats = stats[:len(stats)-1]
+	}
+```
+
