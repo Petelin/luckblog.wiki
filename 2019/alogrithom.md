@@ -148,3 +148,31 @@ func traceback(stats []int, preSum int, candidates []int, target int, ans *[][]i
 	}
 ```
 
+
+
+
+
+## 动态规划
+
+### 定义
+
+There are two key attributes that a problem must have in order for dynamic programming to be applicable: [optimal substructure](https://en.wikipedia.org/wiki/Optimal_substructure) and [overlapping sub-problems](https://en.wikipedia.org/wiki/Overlapping_subproblem). If a problem can be solved by combining optimal solutions to *non-overlapping* sub-problems, the strategy is called "[divide and conquer](https://en.wikipedia.org/wiki/Divide_and_conquer_algorithm)" instead.[[1\]](https://en.wikipedia.org/wiki/Dynamic_programming#cite_note-:0-1) This is why [merge sort](https://en.wikipedia.org/wiki/Mergesort) and [quick sort](https://en.wikipedia.org/wiki/Quicksort) are not classified as dynamic programming problems.
+
+最优子结构: ABCD是最优的那么, BCD也得是最优的
+
+重叠子问题: 相同的问题重复多次
+
+
+
+### 关系
+
+-   动态规划属于分治算法的一种.区别是要求有最优子结构和重叠子问题.
+
+-   动态规划思想和回溯算法的区别是, 回溯算法面对的是不同的子问题, 是在搜索所有可行解他没有最优子结构, 他关注怎么剪枝怎么少搜索一点东西. 而动态规划关注子问题是不是重复出现, 可不可以只算一次.
+
+
+
+### 实现
+
+-   自定而下. 一定是要有memory的, 有一些语言自带对函数结构的cache.
+-   自底而上. 先解决小规模的子问题, 然后在去用这些子问题的解去解更大的问题
